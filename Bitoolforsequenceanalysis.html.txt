@@ -1,0 +1,216 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🔬 Bioinformatics Tool for Sequence Analysis</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;  
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #004d40;
+    }
+
+
+    /* Video background styling */
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+
+    /* Semi-transparent overlay to make content readable */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      z-index: -1;
+    }
+
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+
+    .subtitle {
+      font-size: 1.1em;
+      color: #00796b;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+
+    textarea {
+      width: 100%;
+      max-width: 600px;
+      height: 120px;
+      padding: 12px;
+      margin-top: 10px;
+      border: 2px solid #80cbc4;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 16px;
+      resize: vertical;
+      background-color: #e0f2f1;
+    }
+
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: #00897b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+
+    button:hover {
+      background-color: #00695c;
+      transform: scale(1.05);
+    }
+
+
+    #output {
+      margin-top: 30px;
+      white-space: pre-wrap;
+      background-color: #ffffffcc;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 700px;
+      width: 100%;
+      font-size: 1.05em;
+      border-left: 5px solid #26a69a;
+    }
+
+
+    code {
+      background-color: #f1f8e9;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      display: block;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+
+    .about-section {
+      margin-top: 50px;
+      max-width: 700px;
+      background-color: #ffffffcc;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      line-height: 1.6;
+      border-left: 5px solid #80cbc4;
+    }
+
+
+    .about-section h2 {
+      color: #00796b;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Background video -->
+  <video id="bg-video" autoplay loop muted playsinline>
+    <source src="https://www.transparenttextures.com/patterns/dna.png" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  
+  <!-- Transparent overlay -->
+  <div class="overlay"></div>
+
+
+  <h1>🧬 Bioinformatics Tool for Sequence Analysis</h1>
+  <div class="subtitle">Paste a DNA sequence to see its forward strand, complement, and reverse complement</div>
+
+
+  <textarea id="dnaInput" placeholder="Enter DNA sequence (A, T, G, C)..."></textarea>
+  <button onclick="generateReverseComplement()">🔁 Generate</button>
+  <div id="output"></div>
+
+
+  <div class="about-section">
+    <h2>🔍 About Sequence Analysis</h2>
+    <p>
+      Sequence analysis is a core task in bioinformatics that involves examining DNA, RNA, or protein sequences to understand biological structure, function, and variation. 
+      This tool helps researchers prepare sequences by generating complementary and reverse-complement strands — essential for cloning, transcription studies, and primer design.
+    </p>
+    <p>
+      You can paste any DNA string, and the tool will clean invalid characters and provide strand info along with the reverse complement.
+    </p>
+  </div>
+
+
+  <script>
+    function generateReverseComplement() {
+      let rawInput = document.getElementById("dnaInput").value.toUpperCase();
+      let cleanedInput = rawInput.replace(/[^ATGC]/g, '');
+      let removedCount = rawInput.length - cleanedInput.length;
+
+
+      if (!cleanedInput) {
+        document.getElementById("output").innerHTML = "⚠️ <b>Please enter a valid DNA sequence using A, T, G, C letters.</b>";
+        return;
+      }
+
+
+      const complementMap = { A: 'T', T: 'A', G: 'C', C: 'G' };
+
+
+      const complement = cleanedInput
+        .split('')
+        .map(base => complementMap[base])
+        .join('');
+
+
+      const reverseComplement = complement
+        .split('')
+        .reverse()
+        .join('');
+
+
+      document.getElementById("output").innerHTML = `
+        ✅ <b>Analysis Complete</b><br><br>
+        ${removedCount > 0 ? `⚠️ <i>Note: ${removedCount} invalid character(s) were removed.</i><br><br>` : ''}
+        🔹 <b>Forward Strand</b> (length: ${cleanedInput.length})<br>
+        <code>${cleanedInput}</code><br><br>
+
+
+        🔹 <b>Complement</b><br>
+        <code>${complement}</code><br><br>
+
+
+        🔹 <b>Reverse Complement</b><br>
+        <code>${reverseComplement}</code><br><br>
+      `;
+    }
+  </script>
+
+
+</body>
+</html>
